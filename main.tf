@@ -10,5 +10,15 @@ resource "azurerm_api_management_identity_provider_google" "api_management_ident
   client_id           = each.value.client_id
   client_secret       = each.value.client_secret != null ? each.value.client_secret : try(data.azurerm_key_vault_secret.client_secret[each.key].value, null)
   resource_group_name = each.value.resource_group_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
