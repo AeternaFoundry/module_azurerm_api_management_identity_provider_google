@@ -41,6 +41,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_identity_provider_googles : (
+        (v.client_secret_key_vault_id == null) == (v.client_secret_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both client_secret_key_vault_id and client_secret_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_identity_provider_googles : (
         length(v.resource_group_name) <= 90
       )
     ])
